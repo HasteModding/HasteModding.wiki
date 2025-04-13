@@ -1,7 +1,11 @@
 Adding a mod to the workshop is required to be able to load the mod in-game, even during development.
 
+> [!NOTE]
+> Don't have your mod to load into the game yet? Clone [our Template repository](https://github.com/HasteModding/Template) to get started!
+
 1. Go to the [Steam Workshop for Haste](https://steamcommunity.com/app/1796470/workshop/) and subscribe to a mod (any mod will do).
-    - You need to be able to enable the F1 menu. We recommend [HelloWorld](https://steamcommunity.com/sharedfiles/filedetails/?id=3381644300) which is just a simple dummy mod, or [Cinematic Unity Explorer (Windows only)](https://steamcommunity.com/sharedfiles/filedetails/?id=3408761872) or [LCUE (for Linux)](https://steamcommunity.com/sharedfiles/filedetails/?id=3461883157) which you may find helpful for modding.
+    - **You need this to be able to enable the F1 menu**
+    - We recommend [HelloWorld](https://steamcommunity.com/sharedfiles/filedetails/?id=3381644300) which is just a simple dummy mod, or [Cinematic Unity Explorer (Windows only)](https://steamcommunity.com/sharedfiles/filedetails/?id=3408761872) or [LCUE (for Linux)](https://steamcommunity.com/sharedfiles/filedetails/?id=3461883157) which you may find helpful for modding.
 2. Open the game (close it if already open), and press F1 to open the F1 menu.
 3. Go to "Steam Workshop Uploader" tab.
 4. Ensure you have "Mod to update" set to "New workshop item". It should be by default if this is your first mod.
