@@ -1,5 +1,233 @@
 # Creating a custom item json
 
+### Via the F1 Editor
+
+TODO
+
+### Via the `.hasteitem.json` file
+
+<details>
+
+<summary>An example dummy Item JSON</summary>
+
+### `QuantumLeap.hasteitem.json` 
+
+> This item is a barebones version of the Quantum Leap item from [Convergence](https://github.com/Leetram519/Haste-Convergence/tree/main)
+
+```json
+{
+  "minorItem": false,
+  "rarity": 0,
+  "itemTags": [
+    0,
+    3,
+    200,
+    101
+  ],
+  "itemName": "QuantumLeap",
+  "title": {
+    "m_TableReference": {
+      "m_TableCollectionName": "ConvergenceItems"
+    },
+    "m_TableEntryReference": {
+      "m_KeyId": 0,
+      "m_Key": "QuantumLeap_Title"
+    },
+    "m_FallbackState": 0,
+    "m_WaitForCompletion": false,
+    "m_LocalVariables": []
+  },
+  "usesTriggerDescription": true,
+  "triggerDescription": {
+    "m_TableReference": {
+      "m_TableCollectionName": "ConvergenceItems"
+    },
+    "m_TableEntryReference": {
+      "m_KeyId": 0,
+      "m_Key": "QuantumLeap_trigger"
+    },
+    "m_FallbackState": 0,
+    "m_WaitForCompletion": false,
+    "m_LocalVariables": []
+  },
+  "usesEffectDescription": true,
+  "description": {
+    "m_TableReference": {
+      "m_TableCollectionName": "ConvergenceItems"
+    },
+    "m_TableEntryReference": {
+      "m_KeyId": 0,
+      "m_Key": "QuantumLeap_desc"
+    },
+    "m_FallbackState": 0,
+    "m_WaitForCompletion": false,
+    "m_LocalVariables": []
+  },
+  "flavorText": {
+    "m_TableReference": {
+      "m_TableCollectionName": "ConvergenceItems"
+    },
+    "m_TableEntryReference": {
+      "m_KeyId": 0,
+      "m_Key": "QuantumLeap_flavor"
+    },
+    "m_FallbackState": 0,
+    "m_WaitForCompletion": false,
+    "m_LocalVariables": []
+  },
+  "iconScaleModifier": 1.0,
+  "statsAfterTrigger": false,
+  "cooldown": 20.0,
+  "triggerType": 7,
+  "triggerConditions": [],
+  "effects": [],
+  "stats": {
+    "maxHealth": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "runSpeed": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "airSpeed": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "turnSpeed": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "drag": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "gravity": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "fastFallSpeed": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "fastFallLerp": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "lives": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "dashes": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "boost": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "luck": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "startWithEnergyPercentage": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "maxEnergy": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "itemPriceMultiplier": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "itemRarity": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "sparkMultiplier": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "startingResource": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "energyGain": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "damageMultiplier": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "sparkPickupRange": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "extraLevelSparks": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    },
+    "extraLevelDifficulty": {
+      "baseValue": 0.0,
+      "multiplier": 1.0
+    }
+  },
+  "effectEvent": {
+    "m_PersistentCalls": {
+      "m_Calls": [
+      ]
+    }
+  },
+  "keyDownEvent": {
+    "m_PersistentCalls": {
+      "m_Calls": [
+      ]
+    }
+  },
+  "keyUpEvent": {
+    "m_PersistentCalls": {
+      "m_Calls": [
+      ]
+    }
+  },
+  "references": {
+    "version": 2,
+    "RefIds": []
+  }
+}
+```
+
+</details>
+
+| Key  | Default Value | Usage |
+| ---- | ------------- | ----- |
+| `minorItem`  | false | Whether this item is an actual item and not a "?" event reward. Most of the times, you want it to be false. |
+| `rarity`  | 0 | The rarity of this item, from 0 (Common) to 3 (Legendary). |
+| `itemTags`  | [] | This is used to qualify an item (Courier, SciFi...). We recommend editing those from the F1 editor until a proper tool or table is made. |
+| `itemName`  | "yourItem" | The internal item name used for your item. |
+| `title`  | --- | This is a translatable string that corresponds to the **Name** of your item. |
+| `usesTriggerDescription`  | false | Whether to use your custom description rather than the default generated trigger description. |
+| `trigger`  | --- | This is a translatable string that corresponds to the **Trigger Description** of your item. |
+| `usesEffectDescription`  | false | Whether to use your custom description rather than the default generated description. |
+| `description`  | --- | This is a translatable string that corresponds to the **Description** of your item. |
+| `flavorText`  | --- | This is a translatable string that corresponds to the **Flavor text** of your item. |
+| `iconScaleModifier`  | 1.0 | The scale of your item icon. 0.1 means 10x smaller, 1.0 means default size, 10.0 means 10x bigger, and anything in between is valid |
+| `statsAfterTrigger`  | false | Whether to apply stat changes after the trigger is activated. |
+| `cooldown`  | 15.0 | The cooldown of your item. |
+| `triggerType`  | 8 | What triggers your item. We recommend editing this from the F1 editor until a proper tool or table is made. |
+| `triggerConditions`  | [] | Conditions for your item to be activated successfully. If *one or more* condition returns false, your item won't be activated. |
+| `effects`  | [] | Effects that happen once your item is activated successfully. |
+| `stats`  | --- | All the stats that can be modified by your item. Default values for each stat are `"baseValue": 0.0, "multiplier": 1.0` |
+| `effectEvent`  | --- | Relates to the `effects` value. See section below for more information. |
+| `keyDownEvent`  | --- | TBD |
+| `keyUpEvent`  | --- | TBD |
+| `references`  | --- | TODO |
+
+# Adding custom C# code for your item
+
 TODO
 
 # Unlocking your custom Item
