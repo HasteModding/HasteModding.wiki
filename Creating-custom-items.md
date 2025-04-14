@@ -209,10 +209,10 @@ TODO
 | `itemTags`  | [] | This is used to qualify an item (Courier, SciFi...). We recommend editing those from the F1 editor until a proper tool or table is made. |
 | `itemName`  | "yourItem" | The internal item name used for your item. |
 | `title`  | --- | This is a translatable string that corresponds to the **Name** of your item. |
-| `usesTriggerDescription`  | false | Whether to use your custom description rather than the default generated trigger description. |
-| `trigger`  | --- | This is a translatable string that corresponds to the **Trigger Description** of your item. |
-| `usesEffectDescription`  | false | Whether to use your custom description rather than the default generated description. |
-| `description`  | --- | This is a translatable string that corresponds to the **Description** of your item. |
+| `usesTriggerDescription`  | false | Whether to use your custom trigger description rather than the default generated trigger description. |
+| `triggerDescription`  | --- | This is a translatable string that corresponds to the **Trigger Description** of your item. |
+| `usesEffectDescription`  | false | Whether to use your custom effect description rather than the default generated effect description. |
+| `description`  | --- | This is a translatable string that corresponds to the **Effect Description** of your item. |
 | `flavorText`  | --- | This is a translatable string that corresponds to the **Flavor text** of your item. |
 | `iconScaleModifier`  | 1.0 | The scale of your item icon. 0.1 means 10x smaller, 1.0 means default size, 10.0 means 10x bigger, and anything in between is valid |
 | `statsAfterTrigger`  | false | Whether to display the stat changes **after** (true) the trigger, or **before** (false). |
