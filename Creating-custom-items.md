@@ -1,10 +1,10 @@
 # Creating a custom item json
 
-### Via the F1 Editor
+## Via the F1 Editor
 
 TODO
 
-### Via the `.hasteitem.json` file
+## Via the `.hasteitem.json` file
 
 <details>
 
@@ -224,7 +224,59 @@ TODO
 | `effectEvent`  | --- | Relates to the `effects` value. See section below for more information. |
 | `keyDownEvent`  | --- | This is used to call one or more C# methods on **key pressed**. This is used by the grappling hook and the teleport item for instance. |
 | `keyUpEvent`  | --- | This is used to call one or more C# methods on **key released**. This is used by the grappling hook and the teleport item for instance. |
-| `references`  | --- | TODO |
+| `references`  | --- | All references to the effects are indicated here. See further for more information. |
+
+### References and Events
+
+**References and Events are Haste's way of embedding C# code into the `hasteitem` system.**
+
+In `triggerConditions` or `effects`, you can indicate a `rid` field, as such
+> Excerpt from CooldownReductionOnPerfectLanding.hasteitem.json
+```json
+...
+"triggerConditions": [
+    {
+        "rid": 1000
+    }
+],
+"effects": [
+    {
+        "rid": 1001
+    }
+],
+...
+```
+
+The `rid` field is a unique identifier for a reference. Here, rid 1000 and 1001 are used to reference behavior defined later in the JSON.
+
+> [!TIP]
+> To remember what `rid` is, think of ***R***eference ***ID***entifier.
+> Make sure that your `rid` is unique, otherwise you will run into issues.
+
+The actual behavior of your item is defined in the references section of the JSON. Each reference entry contains:
+- Type Information: This specifies the corresponding C# class (e.g., LandingType_IT, AddVariable_Effect) that holds the behavior logic.
+- Data Object: This includes all the parameters (e.g. landingType, minAirTime, or amount) that customize the behavior for that particular item and method.
+
+A reference entry might look like:
+> Excerpt from CooldownReductionOnPerfectLanding.hasteitem.json
+```json
+{
+    "rid": 1000,
+    "type": {
+        "class": "LandingType_IT",
+        "ns": "",
+        "asm": "Assembly-CSharp"
+    },
+    "data": {
+        "landingType": 3,
+        "compareType": 0,
+        "minAirTime": 0.0,
+        "maxAirTime": Infinity,
+        "streak": 0,
+        "resetStreakOnTrigger": true
+    }
+}
+```
 
 # Adding custom C# code for your item
 
