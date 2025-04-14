@@ -39,7 +39,7 @@ new LocalizedString("TableName", "KeyName");
 ```
 
 > [!TIP]
-> Your table name must match actual file name, as explained previously.
+> Your table name must match the actual file name, as explained previously.
 
 ### In an `.hasteitem.json` file
 
@@ -57,4 +57,4 @@ Replace it with your own table name and key.
 ```
 
 > [!TIP]
-> Your table name must match actual file name, as explained previously.
+> Your table name must match the actual file name, as explained previously.
