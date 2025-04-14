@@ -222,8 +222,8 @@ TODO
 | `effects`  | [] | Effects that happen once your item is activated successfully. |
 | `stats`  | --- | All the stats that can be modified by your item. Default values for each stat are `"baseValue": 0.0, "multiplier": 1.0` |
 | `effectEvent`  | --- | Relates to the `effects` value. See section below for more information. |
-| `keyDownEvent`  | --- | TBD |
-| `keyUpEvent`  | --- | TBD |
+| `keyDownEvent`  | --- | This is used to call one or more C# methods on **key pressed**. This is used by the grappling hook and the teleport item for instance. |
+| `keyUpEvent`  | --- | This is used to call one or more C# methods on **key released**. This is used by the grappling hook and the teleport item for instance. |
 | `references`  | --- | TODO |
 
 # Adding custom C# code for your item
