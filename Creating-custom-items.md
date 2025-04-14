@@ -215,7 +215,7 @@ TODO
 | `description`  | --- | This is a translatable string that corresponds to the **Description** of your item. |
 | `flavorText`  | --- | This is a translatable string that corresponds to the **Flavor text** of your item. |
 | `iconScaleModifier`  | 1.0 | The scale of your item icon. 0.1 means 10x smaller, 1.0 means default size, 10.0 means 10x bigger, and anything in between is valid |
-| `statsAfterTrigger`  | false | Whether to apply stat changes after the trigger is activated. |
+| `statsAfterTrigger`  | false | Whether to display the stat changes **after** (true) the trigger, or **before** (false). |
 | `cooldown`  | 15.0 | The cooldown of your item. |
 | `triggerType`  | 8 | What triggers your item. We recommend editing this from the F1 editor until a proper tool or table is made. |
 | `triggerConditions`  | [] | Conditions for your item to be activated successfully. If *one or more* condition returns false, your item won't be activated. |
