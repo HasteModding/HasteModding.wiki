@@ -317,6 +317,8 @@ ItemFactory.AddItemToDatabase(
 );
 ```
 
+<br/>
+
 #### Custom Items
 
 The same can be done to create a new item. In a few places in Haste's codebase, enums are used like the `ItemTriggerType` below rather than the ints used in the JSON files. If you are unfamiliar with the enums, I would recommend keeping them open on a decompiler like dnSpy or ILSpy. The example below creates a new item which will trigger continuously every 3 seconds. We will get to effects later, for now this item does nothing when it triggers.
@@ -328,6 +330,8 @@ ItemFactory.AddItemToDatabase(
     cooldown: 3f                             // However, its cooldown will only allow it to trigger every 3 seconds
 );
 ```
+
+<br/>
 
 #### Tooltips and Item Descriptions
 
@@ -349,6 +353,8 @@ ItemFactory.AddItemToDatabase(
 > [!TIP]
 > Haste supports Unity Rich Text. You can use this to create coloured (and otherwise modified) strings.
 
+<br/>
+
 #### Simple Stat Effects
 
 So far, the items we've created haven't actually done anything, so let's create a simple item that increases our max energy when we have it. 
@@ -369,6 +375,8 @@ ItemFactory.AddItemToDatabase(
 
 > [!CAUTION]
 > There are two different similarly named native classes here. `PlayerStats` is a native class containing multiple `PlayerStat` fields.
+
+<br/>
 
 #### Triggered Effects
 
@@ -398,6 +406,8 @@ ItemFactory.AddItemToDatabase(
 > [!NOTE]
 > You can create your own `ItemEffect` classes to do just about anything by deriving the native ItemEffect class. (Guide coming sometime in the future)
 
+<br/>
+
 #### Trigger Conditions
 
 Many items in Haste also have a condition that must be met for their effect to trigger. These are defined with the `triggerConditions`, which contains a list of instances of classes derived from the native class `ItemTrigger`, very similarly to the effects from before. Below we'll add a simple `ChanceCheck_IT` trigger condition that only lets the item trigger 50% of the time.
@@ -422,6 +432,8 @@ ItemFactory.AddItemToDatabase(
 
 > [!NOTE]
 > Note 2: You can create your own `ItemTrigger` classes in the same way as before with ItemEffect. (Guide coming sometime in the future)
+
+<br/>
 
 #### ItemsLoaded Event / Full Example
 
@@ -467,6 +479,8 @@ namespace ExampleItems
 }
 ```
 
+<br/>
+
 #### Exhaustive Example
 
 Putting everything we've learned together, let's recreate the Brittle Breastplate item from Haste. Keep in mind, this is an extreme case for a complicated item, default item modifications and simpler custom items will rarely be as long as this. Because Brittle Breastplate already has localization for it's tooltip strings, we'll try using LocalizedStrings this time instead of UnlocalizedStrings.
@@ -507,6 +521,8 @@ ItemFactory.AddItemToDatabase(
 
 > [!NOTE]
 > `ItemFactory.AddItemToDatabase` includes a parameter `autoUnlocked` which determines whether to automatically unlock the item for the player. This is set to true by default, but you can set it to false if your mod involves player progression and you want the player to have to unlock the item the normal way.
+
+<br/>
 
 #### Parameters and Default Values
 
