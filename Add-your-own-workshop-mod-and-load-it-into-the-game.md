@@ -1,7 +1,7 @@
 Adding a mod to the workshop is required to be able to load the mod in-game, even during development.
 
 > [!NOTE]
-> Don't have your mod to load into the game yet? Clone [our Template repository](https://github.com/HasteModding/Template) to get started!
+> Don't have your mod to load into the game yet? Check out [our Template repository](https://github.com/HasteModding/Template/blob/main/README.md) to get started!
 
 1. Go to the [Steam Workshop for Haste](https://steamcommunity.com/app/1796470/workshop/) and subscribe to a mod (any mod will do).
     - **You need this to be able to open the F1 menu**
