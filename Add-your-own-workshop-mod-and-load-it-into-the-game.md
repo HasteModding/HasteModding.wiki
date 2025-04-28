@@ -18,6 +18,7 @@ Adding a mod to the workshop is required to be able to load the mod in-game, eve
 9. Click on it, then on "Local override dir" click on "Browse...".
     ![F1 Menu, Steam Workshop page, with the example mod selected and the mouse cursor hovering over the "Browse..." button next to "Local override dir"](https://github.com/user-attachments/assets/8029298b-8f2e-41fc-8e32-1603a7e980f1)
 10. A file picker should popup. On the file picker, navigate to the folder where the built DLL(s) for your mod are, and click on "Select folder"
+
     ![Windows' native folder picker, with the folder MyExampleMod/bin/Debug/netstandard2.1 selected and the cursor hovering over the Select Folder button](https://github.com/user-attachments/assets/fb4878dd-9212-4488-ad3f-d46a010ed336)
 
     | :bulb: Your DLLs are probably under `(base project folder)/bin/(Debug or Release)/netstandard2.1` |
