@@ -2,7 +2,7 @@ There aren't many requirements for modding, but there are some, namely:
 - An OS that can run Steam and dotnet (Windows 10 and onward, macOS 10.15 Catalina and onward, Linux)
 - A text editor (anything will work, from notepad to neovim to Visual Studio Code)
 - Some way of building your dotnet project (Either through your editor, or using the `dotnet build` command). We recommend using the dotnet SDK version 6.
-- An official copy of Haste (We do not give support for pirated copies)
+- An official release copy of Haste (we do not give support for pirated copies, nor the Demo version)
 
 ## Installing and setting up dotnet via the Microsoft Website
 
