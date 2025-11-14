@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > Before you go read all the other pages we have to offer here, I'd recommend that you read this short preface.
 
-Haste is a fairly easy game to mod. While Landfall developers have included several tools to make our lives easier, you will still need to put the effort into actually creating what you want to create.
+Haste is a fairly easy game to mod, as Landfall developers have included several tools to make our lives easier. However, you will still need to put the effort into actually creating what you want to create.
 
 You are more than welcome to talk to the rest of the community about modding in the [official Discord server](https://discord.gg/hastebrokenworlds)'s [#haste-mod-development-chat](https://discord.com/channels/1303297028914155520/1348658223342686310), but don't expect us to always have the answer, or be able to put information in a way someone not familiar with programming can understand.
 
