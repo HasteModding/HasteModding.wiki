@@ -5,7 +5,7 @@
 
 > [!NOTE]
 > This is an article for developers for writing code and patching the game, but you may not need to do that depending on what you are trying to accomplish.
-> Check the "Use cases" section on the sidebar for prepackaged tutorials on how to do things.
+> Check the **Use Cases** section on the sidebar for prepackaged tutorials on how to do things.
 
 - Haste is made in Unity. Prior C# and Unity modding is required to mod Haste.
   - DLLs for any Unity game are always under `(game root folder)/(game exe name)_Data/Managed`
