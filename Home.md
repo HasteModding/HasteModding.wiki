@@ -14,4 +14,4 @@ Check out our [Mod Development Introduction](https://github.com/HasteModding/Has
 
 After that, check out the **Use Cases** section on the sidebar to see if there is already a guide available for you to create the mod you want to.
 
-Do note that some knowledge of game development in Unity is required. Insight into C# reflection, MMHOOK ,and MonoMod are should help out if you are doing a DLL mod.
+Do note that some knowledge of game development in Unity is required. Insight into C# reflection, MMHOOK, and MonoMod are should help out if you are doing a DLL mod.
