@@ -1,8 +1,8 @@
 ## Pre-requisites
 
-- Subscribe to [netux's Vocal SFX Swap](https://steamcommunity.com/sharedfiles/filedetails/?id=3604055112&searchtext=) on the Steam Workshop
-- [Create a workshop item](https://github.com/HasteModding/HasteModding/wiki/Create-and-Setup-a-Workshop-Item-for-Your-Mod#creating-a-workshop-item)
-- Create a folder and [set it as the local override](https://github.com/HasteModding/HasteModding/wiki/Create-and-Setup-a-Workshop-Item-for-Your-Mod#testing-locally-adding-local-override-files-to-your-workshop-item) for your workshop item
+- Subscribe to [netux's Vocal SFX Swap](https://steamcommunity.com/sharedfiles/filedetails/?id=3604055112&searchtext=) on the Steam Workshop.
+- [Create a workshop item](https://github.com/HasteModding/HasteModding/wiki/Create-and-Setup-a-Workshop-Item-for-Your-Mod#creating-a-workshop-item).
+- Create a folder and [set it as the local override](https://github.com/HasteModding/HasteModding/wiki/Create-and-Setup-a-Workshop-Item-for-Your-Mod#testing-locally-adding-local-override-files-to-your-workshop-item) for your workshop item. This folder will be referred to as your mod folder throughout this guide.
 - Collect all sound files you'd like to include in your vocal SFX swap mod.
 
 ## Generate an empty `.hastevocalsfx.json` config file
@@ -28,7 +28,7 @@ The mod goes through each loaded mod, and finds and loads any files ending with 
 
     ![Windows' native folder picker, on Haste's root folder, with the file "Example.00000.hastevocalsfx.json" selected](https://github.com/user-attachments/assets/44ac27ad-c6e0-45ae-a4a6-9107b19ca845)
 
-5. Copy this file into the directory where you set your mod's local overrides.
+5. Copy this file into the mod folder.
 
 6. Rename this file. The format should be something like `(any name you want).(skin index or 'default').hastevocalsfx.json`.
 
