@@ -10,7 +10,7 @@
 The mod goes through each loaded mod, and finds and loads any files ending with `.hastevocalsfx.json`.
 
 > [!NOTE]
-> This is a JSON file. You may want to familiarize yourself with it before continuing: https://www.geeksforgeeks.org/javascript/json-introduction/
+> This is a JSON file. You may want to familiarize yourself with it before continuing: <https://www.geeksforgeeks.org/javascript/json-introduction>
 
 1. Inside the game, press F1 to open the F1 menu.
 
@@ -35,14 +35,14 @@ The mod goes through each loaded mod, and finds and loads any files ending with 
     | ❗ Note that's "hastevocalsfx" - "vocal" is singular |
     |-------------------------------------------------------|
 
-    * For Vocal SFX Swap mods intended to work for a specific skin, you can find the skin index by going to the in-game F1 menu → Facts → `equipped_skin_body` and look at the number on the right.
+    - For Vocal SFX Swap mods intended to work for a specific skin, you can find the skin index by going to the in-game F1 menu → Facts → `equipped_skin_body` and look at the number on the right.
 
         ![In-game F1 Menu on the Facts tab, with the equipped_skin_body fact highlighted](https://github.com/user-attachments/assets/c9dba406-4ea4-4e60-85b5-0fa66c381311)
 
         | ❗ Remove the decimal digit for this value. i.e. if equipped_skin_body is `280.0`, write `280` as the skin index in the config's file name |
         |---------------------------------------------------------------------------------------------------------------------------------------------|
 
-    * For Vocal SFX Swap mods intented to work with any skin, simply put `default` where the skin index would be in the config's file name.
+    - For Vocal SFX Swap mods intented to work with any skin, simply put `default` where the skin index would be in the config's file name.
 
     In the end, the file should be named something like `My Vocal Swap.280.hastevocalsfx.json` or `My Vocal Swap.default.hastevocalsfx.json` depending on what you don't want to do.
 
@@ -51,10 +51,15 @@ The mod goes through each loaded mod, and finds and loads any files ending with 
     | ℹ️ While Window's Notepad should work, I'd recommend something like Notepad++ for the syntax highlight! |
     |---------------------------------------------------------------------------------------------------------|
 
-
     ![Notepad++ with the file My Vocal Swap.default.hastevocalsfx.json open. No edits have been made to this file yet.](https://github.com/user-attachments/assets/4e5e108b-78b7-44d6-b4b0-4c037e28b268)
 
     Here, you can start assigning new voice lines to each of the vocal sound effects.
+
+## Supported audio formats
+
+netux's Vocal SFX Swap only detects and supports `.wav`, `.ogg`, and `.mp3` files. And even then, some of those audio files may not even work with the mod because of lack of support by Unity itself.
+
+If that happens, try importing and re-exporting your audio files in a tool like Audacity or ffmpeg and see if they work.
 
 ## `.hastevocalsfx.json` structure
 
@@ -71,6 +76,9 @@ The mod goes through each loaded mod, and finds and loads any files ending with 
 
       "clips": [                 // A list of paths to file for this vocal sound effect.
                                  // The game will pull randomly from this list every time it tries to play the vocal sound effect.
+                                 //
+                                 // Leaving this array empty will make Zoe silent when this sound effect should trigger.
+                                 // Removing this field will make the mod fallback to Zoe's original voice lines.
         "yahoo.wav",
         "wooo.wav",
       ],
@@ -108,3 +116,66 @@ The mod goes through each loaded mod, and finds and loads any files ending with 
   }
 }
 ```
+
+## Some of my sounds aren't playing! What's going on?
+
+There are several ways things can go wrong. netux's Vocal SFX Swap writes a bunch of logs to the game's log file about what it is doing, so the first thing you should do is look there.
+
+### Locating the game's log file
+
+On Windows, this should be under `C:\Users\%username%\AppData\LocalLow\Landfall\Haste`. The file will be named `Player.log`, and it can be opened in your favorite text editor.
+
+For other platforms, refer to Unity's documentation: <https://docs.unity3d.com/Manual/log-files.html>.
+Scroll down to the "Player-related log locations", and copy the path for your specific OS.
+
+Make sure to replace "CompanyName" with "Landfall" and "ProductName" with "Haste".
+
+> [!NOTE]
+> For Windows specifically, you should be able to copy paste that path directly into File Explorer and it should take you where you want to go!
+
+### What the Player.log tells us
+
+In your text editor of choice, search for mentions of "`[VocalSfxSwapMod]`". Here you will encounter different things:
+
+#### "Loaded default vocal sfx config file" or "Loaded vocal sfx config file for skin ..."
+
+This means your configuration file was found! Hurray!
+
+On the other hand, if you don't see this, then you know netux's Vocal SFX Swap hasn't found your config file.
+If that's the case, make sure you have:
+
+1. If you haven't published your mod yet, make sure you have actually [configured your mod folder as a local override for the workshop item](https://github.com/HasteModding/HasteModding/wiki/Create-and-Setup-a-Workshop-Item-for-Your-Mod#testing-locally-adding-local-override-files-to-your-workshop-item) you created for your mod.
+
+2. Make sure your .hastevocalsfx.json file is at the root of your mod folder. netux's Vocal SFX Swap won't try to find .hastevocalsfx.json files in sub folders.
+
+3. Make sure you named the file correctly. The "(skin index)" part should either be a whole number, or the word "default", without quotes, in all lower case. The file extension should also be ".hastevocalsfx.json", with just one "s", and all lower case too.
+
+#### "Loading new AudioClip (path)", "Error loading AudioClip (path)", and "Successfully loaded AudioClip (path)"
+
+This only triggers when the mod is swap vocal banks for the first time.
+
+`AudioClip`s are an Unity object that represents a sound, and this is netux's Vocal SFX Swap trying to create this object from the paths you provided in the config file.
+
+If you only see the "Loading new AudioClip" line but not the "Successfully loaded AudioClip" line, then check the logs that came after "Loading new AudioClip" line to see what went wrong.
+
+Sometimes you may see both lines, but with some error in-between (probably from FMOD[^1]). This is a bit annoying to fix, since it means the audio.
+
+[1]: FMOD errors usually means either the audio file format isn't supported, or it is supported but Unity/FMOD doesn't like it for some reason. To solve this, try (re-)converting the audio file to a supported file type.
+
+#### "Excluding sound file (path) due to it being an unsupported file type"
+
+Pretty self explanatory. This really just means you the path doesn't end in any of the supported file extensions: `.wav`, `.ogg`, or `.mp3`.
+
+If you have a sound file in another format, try converting it to WAV, OGG ORBIS, or MP3.
+
+#### "Excluding sound file (path) (...). All paths should be relative to the mod folder!"
+
+One of the paths in your config file isn't relative, or somehow escapes the confines of your mod's folder.
+
+netux's Vocal SFX Swap resolves sound file paths starting from your mod's folder, and prevents any attempt at trying to read files outside of that folder.
+
+Make sure that all paths are relative (i.e. no leading slashes, no starting with `C:`, etc.). This includes all of the `basePath` fields in your config file, as well as each entry under `clips`.
+
+#### None of this make sense to me
+
+If you have more questions, feel free to ask @netux on the [#haste-mod-user-chat](https://discord.gg/hastebrokenworlds) channel, in the official Haste Discord server.
