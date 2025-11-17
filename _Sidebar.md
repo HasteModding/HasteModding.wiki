@@ -5,3 +5,5 @@
     - [Creating a Custom Model](./creating-a-custom-model)
     - [Creating Custom Items](./creating-custom-items)
     - [Adding Custom Translatable Strings](./adding-custom-translatable-strings)
+    - Replacing Zoe's voice lines
+      - [netux's Vocal SFX Swap method](https://github.com/HasteModding/HasteModding/wiki/Replacing-Zoe's-voice-lines-(netux's-Vocal-SFX-Swap-method))
