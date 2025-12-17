@@ -9,3 +9,4 @@
     - [Adding Custom Translatable Strings](./adding-custom-translatable-strings)
     - Replacing Zoe's voice lines
       - [netux's Vocal SFX Swap method](https://github.com/HasteModding/HasteModding/wiki/Replacing-Zoe's-voice-lines-(netux's-Vocal-SFX-Swap-method))
+    - [Swap out text](https://github.com/RDSSDR/TextSwapper?tab=readme-ov-file#how-to-make-text-swaps)
