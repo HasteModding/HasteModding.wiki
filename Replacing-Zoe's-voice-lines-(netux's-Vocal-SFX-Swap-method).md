@@ -122,17 +122,25 @@ There are several ways things can go wrong. netux's Vocal SFX Swap writes a bunc
 
 On Windows, this should be under `C:\Users\%username%\AppData\LocalLow\Landfall\Haste`. The file will be named `Player.log`, and it can be opened in your favorite text editor.
 
+> [!NOTE]
+> If you're on Windows, you should be able to copy paste the path directly into path bar of File Explorer and it should take you where the logs are!
+
 For other platforms, refer to Unity's documentation: <https://docs.unity3d.com/Manual/log-files.html>.
 Scroll down to the "Player-related log locations", and copy the path for your specific OS.
 
-Make sure to replace "CompanyName" with "Landfall" and "ProductName" with "Haste".
-
-> [!NOTE]
-> For Windows specifically, you should be able to copy paste that path directly into File Explorer and it should take you where you want to go!
+Also make sure to replace "CompanyName" with "Landfall" and "ProductName" with "Haste".
 
 ### What the Player.log tells us
 
 In your text editor of choice, search for mentions of "`[VocalSfxSwapMod]`". Here you will encounter different things:
+
+#### "Could not parse Vocal SFX configuration C:\Path\To\Your\hastevocalsfx.json: ..."
+
+Your hastevocalsfx probably has a syntax error!
+
+If you know what that means, then you probably know how to read the rest of the error and fix it. If not, then I'd suggest pasting the contents of your config file in some tool like https://jsonlint.com/ or asking an LLM where the syntax error is and how to fix it.
+
+Remember that JSON is a very strict language. Even a single missing or misplaced comma could make the entire file unparseable by the mod.
 
 #### "Loaded default vocal sfx config file" or "Loaded vocal sfx config file for skin ..."
 
