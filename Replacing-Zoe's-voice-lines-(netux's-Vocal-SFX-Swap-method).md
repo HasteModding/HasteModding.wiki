@@ -32,17 +32,14 @@ The mod goes through each loaded mod, and finds and loads any files ending with 
 
 6. Rename this file. The format should be something like `(any name you want).(skin index or 'default').hastevocalsfx.json`.
 
-    | ❗ Note that's "hastevocalsfx" - "vocal" is singular |
-    |-------------------------------------------------------|
+    | ❗ Note how that is "hastevocalsfx" - "vocal" is singular |
+    |-----------------------------------------------------------|
 
-    - For Vocal SFX Swap mods intended to work for a specific skin, you can find the skin index by going to the in-game F1 menu → Facts → `equipped_skin_body` and look at the number on the right.
+    - For Vocal SFX Swap mods intended to work for a specific skin, you can find the skin index by running the command `VocalSfxSwapMod.PrintCurrentSkinIndex` on the in-game F1 menu → Console tab and look at the number that is printed right below.
 
-        ![In-game F1 Menu on the Facts tab, with the equipped_skin_body fact highlighted](https://github.com/user-attachments/assets/c9dba406-4ea4-4e60-85b5-0fa66c381311)
+        ![In-game F1 Menu on the Console tab, with the output of running VocalSfxSwapMod.PrintCurrentSkinIndex while using a Sonic skin](https://github.com/user-attachments/assets/e957ba9a-66fa-47b9-b89c-8ec0cc998df8)
 
-        | ❗ Remove the decimal digit for this value. i.e. if equipped_skin_body is `280.0`, write `280` as the skin index in the config's file name |
-        |---------------------------------------------------------------------------------------------------------------------------------------------|
-
-    - For Vocal SFX Swap mods intented to work with any skin, simply put `default` where the skin index would be in the config's file name.
+    - For Vocal SFX Swap mods intended to work with any skin (a 'global' swap), simply put `default` where the skin index would be in the config's file name.
 
     In the end, the file should be named something like `My Vocal Swap.280.hastevocalsfx.json` or `My Vocal Swap.default.hastevocalsfx.json` depending on what you don't want to do.
 
